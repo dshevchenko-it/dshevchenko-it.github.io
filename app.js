@@ -18,7 +18,9 @@ const icon=i=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke
 const marks=['croc.png','tbank.jpg','gn.png','lux.svg','bee.ico','alfa.png','equifax.ico','aiti.jpg','raif.ico'];
 const mark=i=>`<img class="mark m${i}" alt="" src="mark-${marks[i]}">`;
 paths.push('M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0M15 15L22 22M7 10L9 12L13 8','M3 4H9V10H3ZM15 14H21V20H15ZM15 4H21V10H15ZM9 7H15M12 7V17H15','M3 12A9 9 0 1 0 6 5L3 8M3 3V8H8M12 7V12L16 14','M20 10Q20 15 12 22Q4 15 4 10A8 8 0 0 1 20 10ZM15 10A3 3 0 1 1 9 10 3 3 0 1 1 15 10','M3 5H21V17H3ZM8 21H16M12 17V21','M2 12a10 10 0 1 0 20 0 10 10 0 1 0-20 0M2 12H22M12 2Q3 12 12 22Q21 12 12 2');
+paths.push('M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z');
 const en=new URLSearchParams(location.search).get('lang')==='en';
+const phone=en?'+38668125126':'+79261205205';
 let dark=localStorage.theme==='dark';
 const tr=s=>s.split('|')[+en]||s.split('|')[0],ids=['home','about','experience','skills','education','projects','architecture','resume','contacts'];
 let labels;
@@ -56,7 +58,7 @@ section(4,panel(`<h3>${tr('МГТУ им. Н. Э. Баумана|Bauman Moscow S
 section(5,'<div class="grid">'+projects.map(([c,h,p,t],j)=>`<details class="panel" open><summary>${mark([8,5,2,4][j])}<small>${tr(c)}</small><b>${tr(h)}</b></summary><p>${tr(p)}</p><p style="font-size:14px">${t}</p></details>`).join('')+'</div>')+
 section(6,panel(`<h3>${tr('Как формируется справка для клиента|Tracing data for customer certificates')}</h3><p>${tr('В Райффайзенбанке я проследил путь данных от исходной базы до Siebel и задокументировал связи между системами. Ниже показана упрощённая схема потока.|At Raiffeisen Bank, I traced the data from its source to Siebel and documented the links between systems. This is a simplified view of the flow.')}</p><div class="flow"><b>${icon(6)}Oracle</b><i></i><b>${icon(3)}Hadoop</b><i></i><b>${icon(16)}${tr('Шина интеграции|Integration bus')}</b><i></i><b>${icon(19)}Siebel</b></div>`))+
 section(7,panel(`<h3>${name} · ${role}</h3><div class="actions"><a class="btn primary" download href="${cv}">${icon(7)}${tr('Скачать резюме (PDF)|Download résumé (PDF)')}</a></div>`))+
-section(8,`<div class="actions"><a class="btn primary" href="mailto:viamount@gmail.com">${icon(8)}viamount@gmail.com</a><a class="btn" href="https://www.linkedin.com/in/dmitrii-shevchenko-2806a439/">LinkedIn</a></div>`);
+section(8,`<div class="actions"><a class="btn primary" href="mailto:viamount@gmail.com">${icon(8)}viamount@gmail.com</a><a class="btn" href="tel:${phone}">${icon(21)}${phone}</a><a class="btn" href="https://www.linkedin.com/in/dmitrii-shevchenko-2806a439/">LinkedIn</a></div>`);
 sync()}
 function sync(){let i=ids.findLastIndex(id=>document.getElementById(id).getBoundingClientRect().top<=100);if(innerHeight+scrollY>=document.documentElement.scrollHeight-2)i=8;i=Math.max(0,i);$('header b').textContent=labels[i];document.querySelectorAll('nav a').forEach((a,n)=>a.classList.toggle('active',n===i))}
 function menu(){body.classList.toggle(matchMedia('(max-width:980px)').matches?'open':'collapsed')}
