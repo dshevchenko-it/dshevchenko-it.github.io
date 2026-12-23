@@ -18,7 +18,8 @@ const icon=i=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke
 const marks=['croc.png','tbank.jpg','gn.png','lux.svg','bee.ico','alfa.png','equifax.ico','aiti.jpg','raif.ico'];
 const mark=i=>`<img class="mark m${i}" alt="" src="mark-${marks[i]}">`;
 paths.push('M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0M15 15L22 22M7 10L9 12L13 8','M3 4H9V10H3ZM15 14H21V20H15ZM15 4H21V10H15ZM9 7H15M12 7V17H15','M3 12A9 9 0 1 0 6 5L3 8M3 3V8H8M12 7V12L16 14','M20 10Q20 15 12 22Q4 15 4 10A8 8 0 0 1 20 10ZM15 10A3 3 0 1 1 9 10 3 3 0 1 1 15 10','M3 5H21V17H3ZM8 21H16M12 17V21','M2 12a10 10 0 1 0 20 0 10 10 0 1 0-20 0M2 12H22M12 2Q3 12 12 22Q21 12 12 2');
-let en=localStorage.lang==='en',dark=localStorage.theme==='dark';
+const en=new URLSearchParams(location.search).get('lang')==='en';
+let dark=localStorage.theme==='dark';
 const tr=s=>s.split('|')[+en]||s.split('|')[0],ids=['home','about','experience','skills','education','projects','architecture','resume','contacts'];
 let labels;
 function render(){
@@ -26,14 +27,15 @@ document.documentElement.lang=en?'en':'ru';
 body.classList.toggle('dark',dark);
 labels=['Главная|Home','Обо мне|About me','Опыт работы|Experience','Технологии|Technologies','Образование|Education','Портфолио|Projects','Архитектура|Architecture','Резюме|Résumé','Контакты|Contact'].map(tr);
 const name=tr('Дмитрий Шевченко|Dmitrii Shevchenko'),cv='Dmitrii_Shevchenko_'+(en?'EN':'RU')+'.pdf';
-document.title=name+' · Data Portfolio';
+const role=tr('Старший системный аналитик|Senior Systems Analyst');
+document.title=name+' · '+tr('Портфолио|Data Portfolio');
 const section=(i,html)=>`<section id="${ids[i]}"><h2>${icon(i)}${labels[i]}</h2>${html}</section>`,panel=s=>'<div class="panel">'+s+'</div>';
-$('aside').innerHTML=`<div class="logo"><strong>DS<em>.</em></strong><b>Data Portfolio</b><button aria-label="${tr('Свернуть|Collapse')}" onclick="menu()">${icon(11)}</button></div>
+$('aside').innerHTML=`<div class="logo"><strong>DS<em>.</em></strong><b>${tr('Портфолио|Data Portfolio')}</b><button aria-label="${tr('Свернуть|Collapse')}" onclick="menu()">${icon(11)}</button></div>
 <div class="switch">${['Светлая|Light','Тёмная|Dark'].map((s,i)=>`<button class="${i==dark?'on':''}" onclick="theme(${i})">${icon(9+i)}${tr(s)}</button>`).join('')}</div>
-<div class="profile"><img class="avatar" alt="" src="dmitrii.webp"><b>${name}<small>Senior Systems Analyst</small></b></div>
+<div class="profile"><img class="avatar" alt="" src="dmitrii.webp"><b>${name}<small>${role}</small></b></div>
 <nav>${ids.map((id,i)=>(i==1?'<label>'+tr('Карьера|Career')+'</label>':i==5?'<label>'+tr('Работы|Work')+'</label>':'')+`<a href="#${id}">${icon(i)}${labels[i]}</a>`).join('')}</nav><footer><small>© 2026 ${name}</small></footer>`;
-$('header').innerHTML=`<button id="menu" aria-label="Menu" onclick="menu()">${icon(12)}</button>Portfolio <span>/</span> <b></b><div class="switch"><button onclick="language(false)" class="${en?'':'on'}">RU</button><button onclick="language(true)" class="${en?'on':''}">EN</button></div>`;
-$('article').innerHTML=`<div id="home" class="hero panel"><div><div class="kicker">Senior Systems Analyst / DWH</div><h1>${name.replace(' ','<br>')}<em>.</em></h1>
+$('header').innerHTML=`<button id="menu" aria-label="${tr('Меню|Menu')}" onclick="menu()">${icon(12)}</button>${tr('Портфолио|Portfolio')} <span>/</span> <b></b>`;
+$('article').innerHTML=`<div id="home" class="hero panel"><div><div class="kicker">${tr('Старший системный аналитик / КХД|Senior Systems Analyst / DWH')}</div><h1>${name.replace(' ','<br>')}<em>.</em></h1>
 <b>${tr('15+ лет в ИТ, банках и телекоме|15+ years in IT, banking and telecom')}</b>
 <p>${tr('Проектирую хранилища данных и интеграции банковских сервисов. Вместе с командой прохожу весь путь от требований бизнеса до запуска в продакшен.|I design data warehouses and banking integrations. I work with product and engineering teams from the first business requirements through production release.')}</p>
 <div class="actions"><a class="btn primary" href="#projects">${icon(5)}${tr('Смотреть проекты|View projects')}</a><a class="btn" href="#resume">${icon(7)}${labels[7]}</a></div></div><div class="art"><img src="dmitrii.webp" alt="${name}" fetchpriority="high"></div></div>
@@ -45,22 +47,24 @@ ${[
 ['Как получить результат?|How do we get there?', 'От ожидаемого результата иду к деталям. Выясняю, какие данные нужны, откуда их взять, как преобразовать и по каким признакам мы поймём, что система работает правильно.|I work back from the desired outcome to identify the data we need, where to find it, how to transform it and how to verify that the system works as intended.'],
 ['Где возникло расхождение?|Where did the discrepancy start?', 'При разборе инцидента восстанавливаю ход событий. Если в отчёте неверная цифра, прослеживаю её путь до источника и ищу первый шаг, на котором фактический результат разошёлся с ожидаемым.|When investigating an incident, I reconstruct what happened. If a number in a report looks wrong, I trace it back to its source and find the first step where the actual result diverged from what we expected.']
 ].map(([q,a],i)=>`<div class="step">${icon(15+i)}<div><b>${tr(q)}</b><p>${tr(a)}</p></div></div>`).join('')}</div>
-<div class="facts"><b>Senior Systems Analyst · CROC</b>
+<div class="facts"><b>${role} · CROC</b>
 ${['Любляна, Словения|Ljubljana, Slovenia','Работаю удалённо. Есть право на работу в Словении.|I work remotely and am authorized to work in Slovenia.','Русский — родной<br>Английский — B2|Native Russian<br>English B2'].map((a,i)=>`<p>${icon(18+i)}<span>${tr(a)}</span></p>`).join('')}</div></div>`))+
 section(2,panel(jobs.map(([c,d,r,p],i)=>`<details class="line" ${i?'':'open'}><summary>${mark(i)}<small>${d+(i?'':tr('сейчас|present'))}</small><b>${tr(c)}</b><span>${tr(r)}</span></summary>${i?`<p>${tr(p)}</p>`:`<div class="clients"><small>${tr('Проекты для банков|Banking clients')}</small>
 ${[0,1].map(n=>`<div class="client">${mark(n?5:8)}<div><b>${tr(projects[n][0])}</b><p>${tr(n?'Проектировал платежи и переводы для мобильного и интернет-банка. Описывал взаимодействие микросервисов и проверял API.|I designed payment and transfer flows for mobile and online banking, specified service interactions and tested APIs.':'Спроектировал модели данных и довёл до промышленного запуска 20 витрин Greenplum. Разработал пять отчётов в MS Report Builder.|I designed data models, delivered 20 Greenplum data marts to production and built five reports in MS Report Builder.')}</p></div></div>`).join('')}</div>`}</details>`).join('')))+
-section(3,panel([['Базы и хранилища|Databases and warehouses','Greenplum · PostgreSQL · Oracle · MS SQL Server · Hadoop · Hive · HDFS'],['Моделирование|Modeling','Data Vault · Dimensional Modeling · Source-to-Target · Data Lineage'],['Обработка данных|Data processing','SQL · HiveQL · T-SQL · Python · SAS · dbt'],['Оркестрация|Orchestration','Airflow — мониторинг и запуск DAG. Spark — запуск готовых скриптов через обёртку.|Airflow — monitoring and running DAGs. Spark — running existing scripts via a wrapper.'],['Интеграции и разработка|Integration and delivery','Postman · Compass · UML · Visual Paradigm · Git · YAML · Jira · Confluence']].map(([t,d],i)=>`<div class="line skill">${icon([6,3,14,17,13][i])}<b>${tr(t)}</b><small style="font-size:15px">${tr(d)}</small></div>`).join('')))+
+section(3,panel([['Базы и хранилища|Databases and warehouses','Greenplum · PostgreSQL · Oracle · MS SQL Server · Hadoop · Hive · HDFS'],['Моделирование|Modeling','Data Vault · Многомерное моделирование · Маппинг источников и приёмников · Происхождение данных|Data Vault · Dimensional Modeling · Source-to-Target · Data Lineage'],['Обработка данных|Data processing','SQL · HiveQL · T-SQL · Python · SAS · dbt'],['Оркестрация|Orchestration','Airflow — мониторинг и запуск DAG. Spark — запуск готовых скриптов через обёртку.|Airflow — monitoring and running DAGs. Spark — running existing scripts via a wrapper.'],['Интеграции и разработка|Integration and delivery','Postman · Compass · UML · Visual Paradigm · Git · YAML · Jira · Confluence']].map(([t,d],i)=>`<div class="line skill">${icon([6,3,14,17,13][i])}<b>${tr(t)}</b><small style="font-size:15px">${tr(d)}</small></div>`).join('')))+
 section(4,panel(`<h3>${tr('МГТУ им. Н. Э. Баумана|Bauman Moscow State Technical University')} · 2012</h3><p>${tr('Факультет «Информатика и системы управления». Проектирование и технология производства электронной вычислительной аппаратуры.|Informatics and Control Systems. Design and Manufacturing Technology of Computer Equipment.')}</p><p>${tr('Курсы Google Data Analytics (2024), системное мышление (2017), Python и машинное обучение (2016), Transact-SQL (2014).|Google Data Analytics courses (2024), Systems Thinking (2017), Python and Machine Learning (2016), Transact-SQL (2014).')}</p>`))+
 section(5,'<div class="grid">'+projects.map(([c,h,p,t],j)=>`<details class="panel" open><summary>${mark([8,5,2,4][j])}<small>${tr(c)}</small><b>${tr(h)}</b></summary><p>${tr(p)}</p><p style="font-size:14px">${t}</p></details>`).join('')+'</div>')+
 section(6,panel(`<h3>${tr('Как формируется справка для клиента|Tracing data for customer certificates')}</h3><p>${tr('В Райффайзенбанке я проследил путь данных от исходной базы до Siebel и задокументировал связи между системами. Ниже показана упрощённая схема потока.|At Raiffeisen Bank, I traced the data from its source to Siebel and documented the links between systems. This is a simplified view of the flow.')}</p><div class="flow"><b>${icon(6)}Oracle</b><i></i><b>${icon(3)}Hadoop</b><i></i><b>${icon(16)}${tr('Шина интеграции|Integration bus')}</b><i></i><b>${icon(19)}Siebel</b></div>`))+
-section(7,panel(`<h3>${name} · Senior Systems Analyst</h3><div class="actions"><a class="btn primary" download href="${cv}">${icon(7)}${tr('Скачать PDF на русском|Download English PDF')}</a><a class="btn" download href="Dmitrii_Shevchenko_${en?'RU':'EN'}.pdf">${tr('PDF на английском|Russian PDF')}</a></div>`))+
+section(7,panel(`<h3>${name} · ${role}</h3><div class="actions"><a class="btn primary" download href="${cv}">${icon(7)}${tr('Скачать резюме (PDF)|Download résumé (PDF)')}</a></div>`))+
 section(8,`<div class="actions"><a class="btn primary" href="mailto:viamount@gmail.com">${icon(8)}viamount@gmail.com</a><a class="btn" href="https://www.linkedin.com/in/dmitrii-shevchenko-2806a439/">LinkedIn</a></div>`);
 sync()}
 function sync(){let i=ids.findLastIndex(id=>document.getElementById(id).getBoundingClientRect().top<=100);if(innerHeight+scrollY>=document.documentElement.scrollHeight-2)i=8;i=Math.max(0,i);$('header b').textContent=labels[i];document.querySelectorAll('nav a').forEach((a,n)=>a.classList.toggle('active',n===i))}
 function menu(){body.classList.toggle(matchMedia('(max-width:980px)').matches?'open':'collapsed')}
 function theme(i){dark=!!i;localStorage.theme=dark?'dark':'light';body.classList.toggle('dark',dark);document.querySelectorAll('aside .switch button').forEach((b,j)=>b.classList.toggle('on',j===i))}
-function language(v){if(en===v)return;sync();let id=$('nav a.active').hash;let states=Array.from(document.querySelectorAll('details'),e=>e.open);en=v;localStorage.lang=en?'en':'ru';render();document.querySelectorAll('details').forEach((e,i)=>e.open=states[i]);$(id).scrollIntoView();sync()}
 document.addEventListener('click',e=>{if(e.target.closest('nav a')||(!e.target.closest('aside,#menu')))body.classList.remove('open')});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')body.classList.remove('open')});
-render();addEventListener('scroll',sync);addEventListener('resize',sync);document.fonts.ready.then(sync);
+render();addEventListener('scroll',sync);addEventListener('resize',sync);
+const initialHash=location.hash;
+if(ids.includes(initialHash.slice(1)))requestAnimationFrame(()=>{if(location.hash===initialHash){document.getElementById(initialHash.slice(1)).scrollIntoView();sync()}});
+document.fonts.ready.then(sync);
 
